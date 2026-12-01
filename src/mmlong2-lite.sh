@@ -126,11 +126,11 @@ while test $# -gt 0; do
 # Basic checks
 if [[ ! " ${stages[@]} " =~ " ${stage} " ]]; then echo "ERROR: provided input for early stoppage not recognized" && exit 1; fi
 if [[ ! " ${binmodes[@]} " =~ " ${binmode} " ]]; then echo "ERROR: provided setting for binning mode not recognized" && exit 1; fi
-if [ $fastq == "none" ]; then printf -- "$usage_text" && echo "ERROR: Sequencing reads not provided" && exit 1; fi
-if [ ! -f $fastq ]; then printf -- "$usage_text" && echo "ERROR: Provided sequencing read file not found" && exit 1; fi
-if [ ! $cov == "none" ] && [ ! -f $cov ]; then printf -- "$usage_text" && echo "ERROR: Provided dataframe for differential coverage binning not found" && exit 1; fi
-if [ $assembler == "custom" ]; then if [ ! -f $custom_assembly ]; then printf -- "$usage_text" && echo "ERROR: Provided custom assembly not found" && exit 1; fi; fi
-if [ ! $assembly_info == "FALSE" ]; then if [ ! -f $assembly_info ]; then printf -- "$usage_text" && echo "ERROR: Provided custom assembly information file not found" && exit 1; fi; fi 
+if [ $fastq == "none" ]; then echo "$usage_text" && echo "ERROR: Sequencing reads not provided" && exit 1; fi
+if [ ! -f $fastq ]; then echo "$usage_text" && echo "ERROR: Provided sequencing read file not found" && exit 1; fi
+if [ ! $cov == "none" ] && [ ! -f $cov ]; then echo "$usage_text" && echo "ERROR: Provided dataframe for differential coverage binning not found" && exit 1; fi
+if [ $assembler == "custom" ]; then if [ ! -f $custom_assembly ]; then echo "$usage_text" && echo "ERROR: Provided custom assembly not found" && exit 1; fi; fi
+if [ ! $assembly_info == "FALSE" ]; then if [ ! -f $assembly_info ]; then echo "$usage_text" && echo "ERROR: Provided custom assembly information file not found" && exit 1; fi; fi 
 if ! command -v conda &> /dev/null; then echo "ERROR: Dependency (((conda))) could not be found" && exit 1; fi
 if ! command -v snakemake &> /dev/null; then echo "ERROR: Dependency (((snakemake))) could not be found" && exit 1; fi
 if ! command -v singularity &> /dev/null; then echo "ERROR: Dependency (((singularity))) could not be found" && exit 1; fi
